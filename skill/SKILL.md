@@ -9,6 +9,14 @@ Backup, restore, or transfer conversation context between different AI agents (C
 - Ensure the project is built before running the script: `npm run build`.
 - CXF (Context Exchange Format) is the universal format for backups, typically stored as JSON.
 
+## Procedural Instructions
+
+### When to Trigger
+Proactively suggest using this skill in the following scenarios:
+- **Context Limit Approaching**: When the conversation history is becoming very long (e.g., after numerous tool calls or extensive code reads), suggest a backup to "checkpoint" the state before context degradation or performance issues occur.
+- **Major Transitions**: Before starting a major new phase, sub-project, or significant architectural change, recommend a backup to ensure a clean state can be transferred or restored if needed.
+- **Model/Interface Switch**: If the user mentions switching to a different AI model (e.g., moving from Gemini to Claude) or a different interface, suggest a context backup in the appropriate format.
+
 ## Supported Formats
 
 - **Claude**: Markdown optimized for Claude's context window.
