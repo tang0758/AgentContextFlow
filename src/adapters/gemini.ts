@@ -49,16 +49,22 @@ export class GeminiAdapter implements BaseAdapter {
     let currentContent: string[] = [];
     let parsingHistory = false;
 
+    const sourceRegex = /^Source:\s*(.+)$/i;
+    const timestampRegex = /^Timestamp:\s*(.+)$/i;
+    const topicRegex = /^Topic:\s*(.+)$/i;
+    const roleRegex = /^###\s*(user|assistant|system)\s*$/i;
+
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
+      const line = lines[i].trimEnd();
 
       if (!parsingHistory) {
-        if (line.startsWith('Source:')) {
-          source = line.replace('Source:', '').trim();
-        } else if (line.startsWith('Timestamp:')) {
-          timestamp = line.replace('Timestamp:', '').trim();
-        } else if (line.startsWith('Topic:')) {
-          topic = line.replace('Topic:', '').trim();
+        let match;
+        if ((match = line.match(sourceRegex))) {
+          source = match[1].trim();
+        } else if ((match = line.match(timestampRegex))) {
+          timestamp = match[1].trim();
+        } else if ((match = line.match(topicRegex))) {
+          topic = match[1].trim();
         } else if (line.startsWith('## History')) {
           parsingHistory = true;
         }
@@ -66,7 +72,8 @@ export class GeminiAdapter implements BaseAdapter {
       }
 
       // Parsing History
-      if (line.startsWith('### ')) {
+      let roleMatch;
+      if ((roleMatch = line.match(roleRegex))) {
         // Save previous message if exists
         if (currentRole) {
           history.push({
@@ -75,12 +82,7 @@ export class GeminiAdapter implements BaseAdapter {
           });
         }
         
-        const roleStr = line.replace('### ', '').trim().toLowerCase();
-        if (roleStr === 'user' || roleStr === 'assistant' || roleStr === 'system') {
-          currentRole = roleStr as Message['role'];
-        } else {
-          currentRole = 'user'; // Default or handle error
-        }
+        currentRole = roleMatch[1].toLowerCase() as Message['role'];
         currentContent = [];
       } else if (currentRole) {
         currentContent.push(line);

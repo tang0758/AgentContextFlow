@@ -1,6 +1,6 @@
 import { expect, test, describe } from 'vitest';
-import { GeminiAdapter } from '../src/adapters/gemini';
-import { CXF } from '../src/types/cxf';
+import { GeminiAdapter } from '../src/adapters/gemini.js';
+import { CXF } from '../src/types/cxf.js';
 
 describe('GeminiAdapter', () => {
   const adapter = new GeminiAdapter();
@@ -45,6 +45,32 @@ Hello user
     
     expect(cxf.history[1].role).toBe('assistant');
     expect(cxf.history[1].content).toBe('Hello user');
+  });
+
+  test('toCXF should handle missing optional metadata', () => {
+    const minimalMarkdown = `# Context
+Source: Gemini
+Timestamp: 2024-04-20T12:00:00Z
+
+## History
+
+### user
+Hello
+`;
+    const cxf = adapter.toCXF(minimalMarkdown);
+    expect(cxf.metadata.topic).toBeUndefined();
+    expect(cxf.history).toHaveLength(1);
+  });
+
+  test('toCXF should handle empty history', () => {
+    const emptyHistoryMarkdown = `# Context
+Source: Gemini
+Timestamp: 2024-04-20T12:00:00Z
+
+## History
+`;
+    const cxf = adapter.toCXF(emptyHistoryMarkdown);
+    expect(cxf.history).toHaveLength(0);
   });
 
   test('fromCXF should correctly map CXF back to Gemini Markdown', () => {
