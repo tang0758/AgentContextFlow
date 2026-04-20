@@ -4,6 +4,12 @@
   "type": "module",
   "description": "A tool to transfer AI agent context between sessions",
   "main": "dist/index.js",
+  "bin": {
+    "cxf": "./dist/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "test": "vitest",
     "build": "tsc"
@@ -15,5 +21,6 @@
     "typescript": "^5.4.0",
     "vitest": "^1.4.0",
     "@types/node": "^20.11.0"
-  }
+  },
+  "license": "MIT"
 }
