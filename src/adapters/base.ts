@@ -1,4 +1,4 @@
-import { CXF } from '../types/cxf';
+import { CXF } from '../types/cxf.js';
 
 /**
  * Base interface for all AI context adapters.
