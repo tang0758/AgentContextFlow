@@ -17,6 +17,12 @@ export interface BaseAdapter {
   toCXF(rawData: string): CXF;
 
   /**
+   * Detects if this adapter can handle the given raw data.
+   * @param rawData The raw export data from the source AI.
+   */
+  canHandle(rawData: string): boolean;
+
+  /**
    * Converts from CXF to the target AI's specific format.
    * @param cxf The universal context exchange format data.
    * @returns A string representing the target format (e.g., Markdown or JSON).
