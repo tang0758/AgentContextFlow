@@ -1,0 +1,40 @@
+<h2>Refining Project A: CLI Context Utility</h2>
+<p class="subtitle">Focusing on Smart-Summary format for multi-AI transfer and backup.</p>
+
+<div class="section">
+  <h3>Current Design Summary</h3>
+  <ul>
+    <li><strong>Interface:</strong> CLI-based tool.</li>
+    <li><strong>Core Function:</strong> Backup context and convert between AI formats.</li>
+    <li><strong>Data Strategy:</strong> "Smart Summary" - Raw dialogue history + Optional/Summarized Tool Metadata.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h3>Final Clarification: Architecture & Stack</h3>
+  <p>To keep the tool lightweight and portable for CLI use, which technology should we use for implementation?</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="typescript-node" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>TypeScript (Node.js)</h3>
+      <p>Easy to parse JSON, strong ecosystem for CLI (e.g., Commander.js). Ideal for web-exported data. <em>Recommended for agility.</em></p>
+    </div>
+  </div>
+  <div class="option" data-choice="python" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Python</h3>
+      <p>Great for data manipulation and universal compatibility. Standard for many automation scripts.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="go" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Go</h3>
+      <p>Compiles to a single binary. No runtime needed (no Node/Python required on the machine). <em>Best for a "distributable tool".</em></p>
+    </div>
+  </div>
+</div>

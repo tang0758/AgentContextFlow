@@ -1,0 +1,29 @@
+<h2>Sub-Project A: Cross-AI Context Transfer</h2>
+<p class="subtitle">Defining the core logic for moving context between different AI models.</p>
+
+<div class="section">
+  <h3>The Core Problem</h3>
+  <p>Different AI platforms (Claude, Gemini, OpenAI) use different schemas for messages, tools, and system prompts. To transfer context, we need a "Universal Context Exchange Format".</p>
+</div>
+
+<div class="section">
+  <h3>Clarification: Transfer Strategy</h3>
+  <p>How should the tool handle the actual "transfer"? Pick one to start with:</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="cli-utility" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>CLI Utility (File-based)</h3>
+      <p>A command-line tool where you provide a exported JSON file (e.g. from Claude) and it converts it for use with another AI's API or CLI.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="api-bridge" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>API Proxy / Bridge</h3>
+      <p>A service that sits between you and the AI APIs, automatically recording context and allowing you to "switch" the backend model mid-conversation.</p>
+    </div>
+  </div>
+</div>

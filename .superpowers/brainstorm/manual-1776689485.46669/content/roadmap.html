@@ -1,0 +1,31 @@
+<h2>Project Roadmap: AI Agent Context Transfer Tool</h2>
+<p class="subtitle">This is a large project. We should decompose it into manageable sub-projects. Which one should we design first?</p>
+
+<div class="options">
+  <div class="option" data-choice="cross-ai" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Cross-AI Transfer</h3>
+      <p>Moving context between different models (Claude, Gemini, OpenAI). Requires a universal context schema.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="cross-session" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Cross-Session Sync</h3>
+      <p>Syncing/restoring state within the same AI platform. Focuses on snapshotting and versioning conversation state.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="cross-platform" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Cross-Platform Connectors</h3>
+      <p>Bridging Browser, IDE (Cursor/VSCode), and CLI. Focuses on extracting context from different interfaces.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>My Recommendation</h3>
+  <p>I recommend starting with <strong>A (Cross-AI Transfer)</strong>. Defining a common <strong>"Context Exchange Format"</strong> will serve as the foundation for the other two parts.</p>
+</div>

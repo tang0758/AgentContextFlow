@@ -1,0 +1,34 @@
+<h2>Comparison: Raw History vs. Rich State</h2>
+<p class="subtitle">Analyzing size, token cost, and functional fidelity.</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">Option A: Raw History</div>
+    <div class="mockup-body">
+      <div class="label">Data Size: Small</div>
+      <div class="label">Token Cost: Low</div>
+      <div class="section">
+        <p><strong>Pros:</strong> Very cheap to store and re-import. Works with almost any AI model instantly.</p>
+        <p><strong>Cons:</strong> The agent forgets the <em>details</em> of what it did. If it read a file or ran a command, it only remembers its summary, not the raw output.</p>
+      </div>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">Option B: Rich State</div>
+    <div class="mockup-body">
+      <div class="label">Data Size: Large (10x - 100x)</div>
+      <div class="label">Token Cost: High</div>
+      <div class="section">
+        <p><strong>Pros:</strong> The agent can resume a complex task exactly where it left off. No re-doing work.</p>
+        <p><strong>Cons:</strong> Can quickly fill up the context window (token limit). Storage can grow if tool outputs (like large logs) are captured.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pros-cons">
+  <div class="pros">
+    <h4>Hybrid Recommendation</h4>
+    <p>Use <strong>Raw History</strong> for general chat, but add <strong>"Context Metadata"</strong> tags for agents. We can summarize large tool outputs to save tokens while keeping the "state" intact.</p>
+  </div>
+</div>

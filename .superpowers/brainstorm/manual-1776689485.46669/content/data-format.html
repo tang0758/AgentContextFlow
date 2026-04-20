@@ -1,0 +1,29 @@
+<h2>Sub-Project A: CLI Context Utility</h2>
+<p class="subtitle">Focusing on file-based conversion, backup, and restoration.</p>
+
+<div class="section">
+  <h3>Data Lifecycle</h3>
+  <p><strong>Source</strong> (Claude/Gemini/OpenAI) &rarr; <strong>Universal Format</strong> (Backup/Storage) &rarr; <strong>Target</strong> (Import/Restore)</p>
+</div>
+
+<div class="section">
+  <h3>Clarification: Universal Context Format</h3>
+  <p>To support "backups" and "multi-AI conversion," what should be the primary structure of our Universal Context Exchange Format? Pick a design direction:</p>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="raw-history" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Raw History (Message-centric)</h3>
+      <p>A flat list of messages (Role: User/Assistant/System + Content). Simple, easy to read, and works for standard chat. <em>Best for simple chat history.</em></p>
+    </div>
+  </div>
+  <div class="option" data-choice="state-snapshot" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Rich State (Agent-centric)</h3>
+      <p>Includes messages PLUS tool definitions, tool outputs, file attachments, and active "agent state". <em>Best for complex coding agents (like Gemini CLI/Claude Code).</em></p>
+    </div>
+  </div>
+</div>
