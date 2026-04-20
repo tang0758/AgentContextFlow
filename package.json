@@ -1,0 +1,19 @@
+{
+  "name": "agent-context-transfer-tool",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A tool to transfer AI agent context between sessions",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "vitest",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0",
+    "@types/node": "^20.11.0"
+  }
+}
