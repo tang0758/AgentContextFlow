@@ -1,5 +1,5 @@
 {
-  "name": "agent-context-transfer-tool",
+  "name": "agent-context-flow",
   "version": "1.2.3",
   "type": "module",
   "description": "A tool to transfer AI agent context between sessions",
