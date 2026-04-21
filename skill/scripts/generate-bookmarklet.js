@@ -1,9 +1,9 @@
 import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
-import { wrapAsBookmarklet } from '../../dist/utils/bookmarklet.js';
+import { wrapAsBookmarklet } from '../dist/utils/bookmarklet.js';
 
 async function generateBookmarklet() {
-  const scraperUrl = new URL('../../dist/connectors/browser-scraper.js', import.meta.url);
+  const scraperUrl = new URL('../dist/connectors/browser-scraper.js', import.meta.url);
   const scraperPath = fileURLToPath(scraperUrl);
   
   try {
