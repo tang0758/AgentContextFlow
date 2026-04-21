@@ -75,4 +75,41 @@ program.command('backup')
     }
   });
 
+program.command('connector')
+  .description('Manage connectors for context acquisition')
+  .command('bookmarklet')
+  .description('Generate a browser bookmarklet for scraping context')
+  .action(async () => {
+    try {
+      // Use URL for reliable path resolution in ESM
+      const scraperUrl = new URL('../src/connectors/browser-scraper.js', import.meta.url);
+      const scraperPath = path.resolve(scraperUrl.pathname.startsWith('/') && process.platform === 'win32' 
+        ? scraperUrl.pathname.substring(1) 
+        : scraperUrl.pathname);
+
+      let code = await fs.readFile(scraperPath, 'utf8');
+
+      // Simple minification:
+      code = code.replace(/\/\/.*$/gm, '');
+      code = code.replace(/\/\*[\s\S]*?\*\//g, '');
+      code = code.replace(/\s+/g, ' ');
+      code = code.trim();
+
+      const bookmarklet = `javascript:${encodeURIComponent('(function(){' + code + '})();')}`;
+
+      console.log('\n--- CXF Browser Scraper Bookmarklet ---');
+      console.log('\nCopy the following code into your browser\'s bookmark URL field:');
+      console.log('\n' + bookmarklet);
+      console.log('\n--- Instructions ---');
+      console.log('1. Create a new bookmark in your browser.');
+      console.log('2. Set the Name to "Scrape CXF".');
+      console.log('3. Paste the code above into the URL field.');
+      console.log('4. Go to Claude.ai or ChatGPT.com and click the bookmark to export your context.');
+      console.log('----------------------------------------\n');
+    } catch (error: any) {
+      console.error(`Error generating bookmarklet: ${error.message}`);
+      process.exit(1);
+    }
+  });
+
 program.parse();
