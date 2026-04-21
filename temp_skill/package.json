@@ -1,0 +1,9 @@
+{
+  "name": "context-transfer",
+  "version": "1.0.0",
+  "description": "Backup and transfer AI agent context between platforms",
+  "type": "module",
+  "dependencies": {
+    "commander": "^12.0.0"
+  }
+}

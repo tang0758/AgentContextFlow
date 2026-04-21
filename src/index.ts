@@ -4,6 +4,7 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { getAdapterForInput, getAdapterForFormat } from './adapters/index.js';
 import { readFileSync } from 'fs';
+import { wrapAsBookmarklet } from './utils/bookmarklet.js';
 
 // Read version from package.json
 const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8'));
@@ -89,13 +90,7 @@ program.command('connector')
 
       let code = await fs.readFile(scraperPath, 'utf8');
 
-      // Simple minification:
-      code = code.replace(/\/\/.*$/gm, '');
-      code = code.replace(/\/\*[\s\S]*?\*\//g, '');
-      code = code.replace(/\s+/g, ' ');
-      code = code.trim();
-
-      const bookmarklet = `javascript:${encodeURIComponent('(function(){' + code + '})();')}`;
+      const bookmarklet = wrapAsBookmarklet(code);
 
       console.log('\n--- CXF Browser Scraper Bookmarklet ---');
       console.log('\nCopy the following code into your browser\'s bookmark URL field:');
