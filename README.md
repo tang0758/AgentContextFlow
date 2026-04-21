@@ -1,5 +1,7 @@
 # 🌊 AgentContextFlow (CXF)
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 > The universal context exchange bridge for AI agents. Seamlessly transfer, backup, and restore conversation history between **Claude**, **Gemini**, and **Web UIs**.
 
 ## 🚀 Why AgentContextFlow?
