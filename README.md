@@ -1,56 +1,60 @@
-# AI Agent Context Transfer Tool
+# AI Agent Context Transfer Tool (CXF)
 
-This tool allows for backing up and transferring AI agent conversation context using the Context Exchange Format (CXF).
+> A universal bridge for your AI's memory. Backup, restore, and transfer conversation context between Claude, Gemini, and more.
 
-## How to Install as a Skill
+## 🚀 Why CXF?
 
-To use this tool as a Gemini CLI skill, you can install it into your workspace or user scope.
+AI agents often "lose their memory" when a session gets too long (context limit) or when you need to switch tools. CXF (Context Exchange Format) solves this by providing a smart-summary approach to move your development context anywhere.
 
-### Prerequisites
+### ✨ Key Features
+- **Smart-Summary**: Keeps raw dialogue while summarizing heavy tool outputs to save tokens.
+- **Auto-Detection**: CLI automatically recognizes Gemini CLI logs, Claude exports, and CXF JSON.
+- **Zero-Dependency**: Bundled into a single 120KB file. Install and run instantly.
+- **Browser Superpowers**: A one-click bookmarklet to grab chats from `Claude.ai` or `ChatGPT.com`.
+- **Agent Skill**: Deeply integrates into Gemini CLI as a native skill.
 
-- [Gemini CLI](https://github.com/google/gemini-cli) installed.
-- Node.js installed (for running the backup scripts).
+---
 
-### Installation
+## 🛠️ Installation
 
-Run the following command from the root of this project:
-
+### As a Gemini CLI Skill (Recommended)
 ```bash
-gemini skills install skill --scope workspace --consent
+gemini skills install https://github.com/your-username/agent-context-transfer-tool
+```
+*After installation, type `/skills reload` in your session.*
+
+### As a Global CLI Tool
+```bash
+npm install -g .
 ```
 
-Or for a global installation:
+---
 
-```bash
-gemini skills install skill --scope user --consent
-```
+## 📖 Usage Scenarios
 
-### Usage
+### Scenario 1: Web to Agent (Web -> Gemini)
+1. Run `cxf connector bookmarklet` to get your scraper code.
+2. Save it as a browser bookmark.
+3. Click it on a Claude/ChatGPT page to download the `.json` backup.
+4. Tell Gemini CLI: *"Import this backup file."*
 
-After installation, you can verify it by running:
+### Scenario 2: Memory Recovery (Gemini -> Gemini)
+When a session gets slow or full:
+1. Say: *"Backup this conversation."*
+2. AI generates a `backup.md` file.
+3. Open a fresh terminal and say: *"Read `backup.md` and continue from where we left off."*
 
-```bash
-gemini skills list
-```
+### Scenario 3: Cross-Model Sprint (Gemini -> Claude Code)
+1. Export your Gemini context as `.md` using the skill.
+2. Open Claude Code and say: *"Read `backup.md` to understand my previous work with Gemini."*
+3. Claude instantly gains the full context of your project architecture and decisions.
 
-You should see `context-transfer` in the list of enabled skills.
+---
 
-To backup the current session context, the agent can use the provided script:
+## 🧰 Developer Guide
+- **Build**: `npm run build` (Automatically syncs to skill folder)
+- **Test**: `npm test`
+- **Bundle**: `npm run bundle` (Generates self-contained `dist/index.js`)
 
-```bash
-node skill/scripts/backup-session.cjs -i <input-file> -o <output-file>.md
-```
-
-### Development
-
-To build the project:
-
-```bash
-npm run build
-```
-
-To run tests:
-
-```bash
-npm test
-```
+## 📄 License
+MIT

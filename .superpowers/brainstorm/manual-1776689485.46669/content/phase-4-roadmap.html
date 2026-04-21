@@ -1,0 +1,36 @@
+<h2>Phase 4: Connectors & Expanded Adapters</h2>
+<p class="subtitle">Making it easy to grab context from anywhere.</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">Browser Scraper (Bookmarklet)</div>
+    <div class="mockup-body">
+      <div class="section">
+        <p><strong>Goal:</strong> One-click export from Claude/ChatGPT Web.</p>
+        <p><strong>Method:</strong> A JavaScript snippet that runs in the browser console or as a Bookmarklet. It scrapes <code>.chat-message</code> elements and generates a CXF JSON.</p>
+      </div>
+      <button class="mock-button">Copy Script</button>
+    </div>
+  </div>
+  <div class="mockup">
+    <div class="mockup-header">Expanded Model Support</div>
+    <div class="mockup-body">
+      <div class="options" data-multiselect>
+        <div class="option" data-choice="openai" onclick="toggleSelect(this)">
+          <div class="letter">A</div>
+          <div class="content"><h3>OpenAI</h3><p>ChatGPT History JSON</p></div>
+        </div>
+        <div class="option" data-choice="deepseek" onclick="toggleSelect(this)">
+          <div class="letter">B</div>
+          <div class="content"><h3>DeepSeek</h3><p>Support for deepseek-v3 exports</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Question: Which should we prioritize?</h3>
+  <p><strong>1. The Browser Scraper</strong>: This makes the tool much faster for daily use.</p>
+  <p><strong>2. More Model Adapters</strong>: This increases the "width" of our universal format.</p>
+</div>
