@@ -11,15 +11,6 @@ const path = require('path');
 const fs = require('fs');
 
 const skillRoot = path.resolve(__dirname, '..');
-const nodeModulesPath = path.join(skillRoot, 'node_modules');
-
-// Check for node_modules in the skill directory
-if (!fs.existsSync(nodeModulesPath)) {
-  console.warn('Warning: node_modules not found in the skill directory.');
-  console.log('If this is your first time using this skill, please run:');
-  console.log(`  cd ${skillRoot} && npm install`);
-  console.log('');
-}
 
 const args = process.argv.slice(2);
 const indexPath = path.join(__dirname, '../dist/index.js');
@@ -38,9 +29,6 @@ if (args.length > 0 && validCommands.includes(args[0])) {
   finalArgs = [...args];
 } else {
   // Default to 'backup' if no valid command is specified
-  if (args.length > 0 && args.length < 4) {
-    console.warn('Warning: Implicit "backup" command requires -i and -o flags.');
-  }
   finalArgs = ['backup', ...args];
 }
 
