@@ -1,10 +1,10 @@
-# AI Agent Context Transfer Tool (CXF)
+# 🌊 AgentContextFlow (CXF)
 
-> A universal bridge for your AI's memory. Backup, restore, and transfer conversation context between Claude, Gemini, and more.
+> The universal context exchange bridge for AI agents. Seamlessly transfer, backup, and restore conversation history between **Claude**, **Gemini**, and **Web UIs**.
 
-## 🚀 Why CXF?
+## 🚀 Why AgentContextFlow?
 
-AI agents often "lose their memory" when a session gets too long (context limit) or when you need to switch tools. CXF (Context Exchange Format) solves this by providing a smart-summary approach to move your development context anywhere.
+AI agents often "lose their memory" when a session gets too long (context limit) or when you need to switch tools. **AgentContextFlow** (using the CXF protocol) provides a smart-summary approach to move your development context anywhere.
 
 ### ✨ Key Features
 - **Smart-Summary**: Keeps raw dialogue while summarizing heavy tool outputs to save tokens.
@@ -19,7 +19,7 @@ AI agents often "lose their memory" when a session gets too long (context limit)
 
 ### As a Gemini CLI Skill (Recommended)
 ```bash
-gemini skills install https://github.com/your-username/agent-context-transfer-tool
+gemini skills install https://github.com/your-username/AgentContextFlow
 ```
 *After installation, type `/skills reload` in your session.*
 
