@@ -1,20 +1,20 @@
-#!/usr/bin/env node
 import { Command } from 'commander';
-import * as fs from 'fs/promises';
-import * as path from 'path';
+import * as fs from 'node:fs/promises';
+import * as path from 'node:path';
 import { getAdapterForInput, getAdapterForFormat } from './adapters/index.js';
-import { readFileSync } from 'fs';
+import { readFileSync } from 'node:fs';
 import { wrapAsBookmarklet } from './utils/bookmarklet.js';
+import { SCRAPER_CODE } from './connectors/scraper-code.js';
 
-// Read version from package.json
-const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8'));
+// VERSION will be defined by esbuild. Fallback for development.
+const VERSION = (typeof process !== 'undefined' && process.env.npm_package_version) || '1.0.0';
 
 const program = new Command();
 
 program
   .name('cxf')
   .description('AI Agent Context Transfer Tool')
-  .version(packageJson.version);
+  .version(VERSION);
 
 program.command('backup')
   .description('Backup context to CXF')
@@ -82,15 +82,7 @@ program.command('connector')
   .description('Generate a browser bookmarklet for scraping context')
   .action(async () => {
     try {
-      // Use URL for reliable path resolution in ESM
-      const scraperUrl = new URL('../src/connectors/browser-scraper.js', import.meta.url);
-      const scraperPath = path.resolve(scraperUrl.pathname.startsWith('/') && process.platform === 'win32' 
-        ? scraperUrl.pathname.substring(1) 
-        : scraperUrl.pathname);
-
-      let code = await fs.readFile(scraperPath, 'utf8');
-
-      const bookmarklet = wrapAsBookmarklet(code);
+      const bookmarklet = wrapAsBookmarklet(SCRAPER_CODE);
 
       console.log('\n--- CXF Browser Scraper Bookmarklet ---');
       console.log('\nCopy the following code into your browser\'s bookmark URL field:');
